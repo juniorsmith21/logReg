@@ -1,0 +1,41 @@
+<div class="min-h-screen flex items-center justify-center bg-gray-100">
+
+  <div class="w-full max-w-md bg-white p-8 rounded-xl shadow-md">
+
+    <h2 class="text-3xl font-bold text-center text-gray-800 mb-6">
+      Inicio de sesión
+    </h2>
+
+    <input
+      type="text"
+      placeholder="Escribe tu nombre"
+      [(ngModel)]="usuario.username"
+      name="username"
+      class="w-full mb-4 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+    >
+
+    <input
+      type="password"
+      placeholder="Escribe tu contraseña"
+      [(ngModel)]="usuario.password"
+      name="password"
+      class="w-full mb-6 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+    >
+
+    <button
+      (click)="login()"
+      class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 mb-3 transition"
+    >
+      Ingresar
+    </button>
+
+    <button
+      (click)="register()"
+      class="w-full bg-gray-200 text-gray-800 py-3 rounded-lg font-semibold hover:bg-gray-300 transition"
+    >
+      Registrar
+    </button>
+
+  </div>
+
+</div>
