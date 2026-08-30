@@ -1,16 +1,100 @@
 <div class="p-8">
-    <div class="flex justify-between mb-6 items-center">
-        <h1 class="text-3xl font-bold">PRODUCTOS</h1>
-        <p class="text-gray-900">GESTION DE PRODUCTOS</p>
-        <button class="bg-blue-600 text-white px-5 rounded hover:bg-blue-700">Nuevo Producto</button>
+  <div class="flex justify-between mb-6 items-center">
+    <h1 class="text-3xl font-bold">PRODUCTOS</h1>
+    <p class="text-gray-900 font-semibold">GESTIÓN DE PRODUCTOS</p>
+    <button (click)="nuevo()" class="bg-blue-600 text-white px-5 py-2 rounded hover:bg-blue-700 transition">
+      Nuevo Producto
+    </button>
+  </div>
+
+  <h2 class="text-xl font-bold mb-4">Listar Productos</h2>
+
+  <div class="overflow-x-auto shadow rounded-lg">
+    <table class="w-full border-collapse border bg-white">
+      <thead class="bg-gray-200 text-gray-700">
+        <tr>
+          <th class="p-3 border text-left">ID</th>
+          <th class="p-3 border text-left">Nombre</th>
+          <th class="p-3 border text-right" >Descripcion</th>
+          <th class="p-3 border text-right">Precio</th>
+          <th class="p-3 border text-right">Stokc</th>
+          <th class="p-3 border text-right">Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let prod of productos" class="hover:bg-gray-50">
+          <td class="p-3 border">{{ prod.id }}</td>
+          <td class="p-3 border">{{ prod.nombre }}</td>
+          <td class="p-3 border">{{ prod.descripcion }}</td>
+          <td class="p-3 border">{{ prod.precio}}</td>
+          <td class="p-3 border">{{ prod.stock}}</td>
+          <td class="p-3 border text-right">
+            <button 
+              (click)="editarProducto(prod)" 
+              class="bg-gradient-to-b from-blue-600 to-gray-900 hover:bg-yellow-600 text-white px-3 py-1 rounded transition">
+              Actualizar
+            </button>
+            <button 
+              (click)="eliminar(prod.id)" 
+              class="bg-gradient-to-b from-red-600 to-gray-900 hover:bg-red-600 text-white px-3 py-1 rounded ml-2 transition">
+              Eliminar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+  @if (modal) {
+    
+    <div class="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+      <!-- Tarjeta del modal -->
+      <div class="bg-white rounded-lg shadow-xl w-full max-w-md p-6">
+        <h2 class="text-2xl font-bold mb-5">
+          {{ editar ? 'Editar Producto' : 'Nuevo Producto' }}
+        </h2>
+        
+        <form (ngSubmit)="guardar()" class="space-y-4">
+          <input 
+            type="text" 
+            class="border p-2 w-full rounded focus:ring-2 focus:ring-blue-500 outline-none" 
+            placeholder="Escribe el nombre" 
+            [(ngModel)]="producto.nombre" 
+            name="nombre" required>
+
+          <input 
+            type="text" 
+            class="border p-2 w-full rounded focus:ring-2 focus:ring-blue-500 outline-none" 
+            placeholder="Escribe una descripción" 
+            [(ngModel)]="producto.descripcion" 
+            name="descripcion">
+
+          <input 
+            type="number" 
+            class="border p-2 w-full rounded focus:ring-2 focus:ring-blue-500 outline-none" 
+            placeholder="Escribe el precio" 
+            [(ngModel)]="producto.precio" 
+            name="precio" required>
+
+          <input 
+            type="number" 
+            class="border p-2 w-full rounded focus:ring-2 focus:ring-blue-500 outline-none" 
+            placeholder="Stock" 
+            [(ngModel)]="producto.stock" 
+            name="stock" required>
+
+          <div class="flex justify-end gap-2 pt-2"> 
+            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg">
+              Guardar
+            </button>
+            <button type="button" (click)="cerrarModal()" class="bg-gray-500 hover:bg-gray-600 text-white px-5 py-2 rounded-lg">
+              Cerrar
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
-<h1>Listar Productos</h1>
-
-<div class="fixed insert-0 bg-black/50 flex items-center justy-center"> </div>
-<div class="bg-white rounded-lg shadows-ls w-96 p-6">
-    <h2 class="text-20xl font-bold mb-5">
-        Nuevo Producto
-    </h2>
-</div>
-
+  }
 </div>

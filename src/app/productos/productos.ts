@@ -1,16 +1,20 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-productos',
-  imports: [FormsModule],
+  standalone: true,
+  imports: [FormsModule, CommonModule],
   templateUrl: './productos.html',
   styleUrl: './productos.css',
 })
-export class Productos {
-
-   productos: any[] = [];
+export class Productos implements OnInit {
+  productos: any[] = [];
+  modal = false;
+  editar = false;
+  mostrarFormulario = false;
 
   producto = {
     id: 0,
@@ -20,110 +24,87 @@ export class Productos {
     stock: 0
   };
 
-  editar = false;
-  mostrarFormulario = false;
+  private apiUrl = 'http://127.0.0.1:8000/api/productos/';
 
   constructor(private http: HttpClient) {}
-
 
   ngOnInit() {
     this.listar();
   }
 
-
   listar() {
-
-    this.http.get<any[]>(
-
-      'http://127.0.0.1:8000/api/productos/'
-
-    ).subscribe((respuesta) => {
-
-      this.productos = respuesta;
-
+    this.http.get<any[]>(this.apiUrl).subscribe({
+      next: (respuesta) => (this.productos = respuesta),
+      error: (err) => console.error('Error al listar productos:', err)
     });
-
   }
-
 
   nuevo() {
-
-    this.producto.id = 0;
-    this.producto.nombre = '';
-    this.producto.descripcion = '';
-    this.producto.precio = 0;
-    this.producto.stock = 0;
+    this.producto = { id: 0, nombre: '', descripcion: '', precio: 0, stock: 0 };
     this.editar = false;
-    this.mostrarFormulario = true;
+    this.abrirModal();
   }
 
+  editarProducto(productoSeleccionado: any) {
 
-  editarProducto(producto: any) {
-
-    this.producto.id = producto.id;
-    this.producto.nombre = producto.nombre;
-    this.producto.descripcion = producto.descripcion;
-    this.producto.precio = producto.precio;
-    this.producto.stock = producto.stock;
+    this.producto = { ...productoSeleccionado };
     this.editar = true;
-    this.mostrarFormulario = true;
-
+    this.abrirModal();
   }
-
 
   guardar() {
-
     if (this.editar) {
       this.actualizar();
-
     } else {
       this.crear();
     }
-
   }
-
 
   crear() {
-
-    this.http.post(
-      'http://127.0.0.1:8000/api/productos/',
-      this.producto
-    ).subscribe(() => {
-      alert('Producto guardado');
-      this.listar();
-      this.mostrarFormulario = false;
+    this.http.post(this.apiUrl, this.producto).subscribe({
+      next: () => {
+        alert('Producto guardado con éxito');
+        this.listar();
+        this.cerrarModal();
+      },
+      error: (err) => console.error('Error al crear producto:', err)
     });
-
   }
-
 
   actualizar() {
-    this.http.put(
-      'http://127.0.0.1:8000/api/productos/' + this.producto.id + '/',
-      this.producto
-    ).subscribe(() => {
-      alert('Producto actualizado');
-      this.listar();
-      this.mostrarFormulario = false;
+    this.http.put(`${this.apiUrl}${this.producto.id}/`, this.producto).subscribe({
+      next: () => {
+        alert('Producto actualizado con éxito');
+        this.listar();
+        this.cerrarModal();
+      },
+      error: (err) => console.error('Error al actualizar producto:', err)
     });
-
   }
 
-
   eliminar(id: number) {
-    this.http.delete(
-      'http://127.0.0.1:8000/api/productos/' + id + '/'
+    if (confirm('¿Estás seguro de eliminar este producto?')) {
+      this.http.delete(`${this.apiUrl}${id}/`).subscribe({
+        next: () => {
+          alert('Producto eliminado');
+          this.listar();
+        },
+        error: (err) => console.error('Error al eliminar producto:', err)
+      });
+    }
+  }
 
-    ).subscribe(() => {
-      alert('Producto eliminado');
-      this.listar();
-    });
+  abrirModal() {
+    this.modal = true;
+    this.mostrarFormulario = true;
+  }
+
+  cerrarModal() {
+    this.modal = false;
+    this.mostrarFormulario = false;
   }
 
   cancelar() {
-    this.mostrarFormulario = false;
-
+    this.cerrarModal();
   }
-
 }
-
