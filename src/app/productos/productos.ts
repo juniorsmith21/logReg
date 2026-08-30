@@ -1,17 +1,19 @@
 import { Component } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-productos',
-  imports: [FormsModule],
+  imports: [FormsModule,CommonModule],
   templateUrl: './productos.html',
   styleUrl: './productos.css',
 })
 export class Productos {
 
-   productos: any[] = [];
 
+   productos: any[] = [];
+  modal=false
   producto = {
     id: 0,
     nombre: '',
@@ -123,6 +125,13 @@ export class Productos {
   cancelar() {
     this.mostrarFormulario = false;
 
+  }
+  abrirModal(){
+    this.modal=true
+
+  }
+  cerrarModal(){
+    this.modal=false
   }
 
 }
